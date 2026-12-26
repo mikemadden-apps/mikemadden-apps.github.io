@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>I-95 Chargers</title>
+<meta name="description" content="Chargers, driving distance and food at rest areas between Washington and New York">
+<meta name="theme-color" content="#0b5a3c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="I-95 EV">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="bar"><h1>I-95 Chargers</h1><button id="refresh" type="button">Refresh</button></div>
+  <div class="seg" role="group" aria-label="Direction of travel">
+    <button type="button" data-dir="S">Southbound</button><button type="button" data-dir="N">Northbound</button><button type="button" data-dir="A">All</button>
+  </div>
+</header>
+<main>
+  <section id="setup" hidden><p>Add a free Google Maps key to see which chargers are open. Distance and food work without it.</p><button type="button" class="opensettings">Add key</button></section>
+  <p id="loc" class="msg" hidden></p>
+  <p id="err" class="msg bad" role="alert" hidden></p>
+  <div id="list"></div>
+  <footer>
+    <p>Check the charger company's own app if you're low. Food and hours come mostly from the New Jersey and Maryland highway agencies, checked <span id="checked"></span>; they don't update on their own.</p>
+    <p>Charger status from Google Maps. Drive times ignore traffic: routing by OSRM, © OpenStreetMap contributors.</p>
+    <button type="button" class="opensettings link">Settings</button>
+  </footer>
+</main>
+<dialog id="settings" aria-labelledby="st">
+  <form method="dialog">
+    <h2 id="st">Google Maps key</h2>
+    <ol>
+      <li>In Google Cloud Console, create a project with billing on and enable <b>Places API (New)</b>.</li>
+      <li>Create an API key. Restrict it to that API and to the website <code id="site"></code></li>
+      <li>Paste it here. On iPhone, do this in the app on your Home Screen, not in Safari.</li>
+    </ol>
+    <label for="key">API key</label>
+    <input id="key" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <p class="meta">The key stays on this device. Google's free tier covers 1,000 lookups a month, and each refresh uses about one per stop shown. <span id="usage"></span></p>
+    <div class="row"><button value="cancel" formnovalidate>Cancel</button><button value="save" class="primary">Save key</button></div>
+  </form>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
