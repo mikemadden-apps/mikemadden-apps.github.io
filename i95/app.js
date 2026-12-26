@@ -131,7 +131,12 @@ function card(s) {
   const c = el('article', 'stop'); c.dataset.id = s.id;
   const mm = el('div', 'mm'); mm.append(el('small', '', s.state + ' MILE'), el('strong', '', String(s.mp)));
   const head = el('div', 'head'), who = el('div', 'who');
-  who.append(el('h2', '', s.name), el('p', 'meta', `${s.dir === 'NS' ? 'Both directions' : s.dir === 'N' ? 'Northbound' : 'Southbound'}, ${s.town}`));
+  const title = el('h2', '', s.name);
+  if (s.food.some((x) => x.name === 'Shake Shack')) {
+    const b = el('span', 'burger', '🍔'); b.setAttribute('role', 'img'); b.setAttribute('aria-label', 'Has a Shake Shack'); b.title = 'Has a Shake Shack';
+    title.append(' ', b);
+  }
+  who.append(title, el('p', 'meta', `${s.dir === 'NS' ? 'Both directions' : s.dir === 'N' ? 'Northbound' : 'Southbound'}, ${s.town}`));
   const dist = el('div', 'dist'), r = state.routes[s.id];
   if (r) dist.append(el('strong', '', fmtMi(r.mi)), el('span', '', fmtDur(r.sec)));
   else if (state.pos) dist.append(el('strong', '', '~' + fmtMi(crow(state.pos, s))), el('span', '', 'straight line'));

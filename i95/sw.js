@@ -1,5 +1,5 @@
 // Keeps the app itself available with no signal. Live data is never stored.
-const CACHE = 'i95-v1';
+const CACHE = 'i95-v2';
 const SHELL = ['./', './index.html', './app.js', './data.js', './style.css', './overpass.woff2', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('i95-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
